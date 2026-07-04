@@ -171,17 +171,20 @@ date: 2026-06-16
 
 ## 4.7 数据冒险：前递与停顿
 
+![加入前递的流水线数据通路：ALU 输入前加多选器，Forwarding unit 据 Rs1/Rs2/Rd 选择数据来源](./assets/Chapter_04汉语_RISC_V_p105_1.jpg)
+
 > [!important] 前递条件（命名：流水线寄存器.字段）
 > **EX 冒险（EX→EX 旁路）**：
 > ```
 > if (EX/MEM.RegWrite and EX/MEM.RegisterRd≠0 and EX/MEM.RegisterRd==ID/EX.RegisterRs1) ForwardA=10
-> ```（Rs2 → ForwardB=10）
+> ```
+> （Rs2 → ForwardB=10）
 > **MEM 冒险（MEM→EX 旁路）**：
 > ```
 > if (MEM/WB.RegWrite and MEM/WB.RegisterRd≠0 and MEM/WB.RegisterRd==ID/EX.RegisterRs1) ForwardA=01
-> ```（Rs2 → ForwardB=01）
+> ```
+> （Rs2 → ForwardB=01）
 > ForwardA/B：`00`=寄存器堆、`10`=EX/MEM 前递、`01`=MEM/WB 前递。注意 `Rd≠0`（x0 恒 0 不前递），且 EX 冒险优先于 MEM 冒险。寄存器堆本身"前半周期写、后半周期读"提供了一种内部前递。
-> ![加入前递的流水线数据通路：ALU 输入前加多选器，Forwarding unit 据 Rs1/Rs2/Rd 选择数据来源](./assets/Chapter_04汉语_RISC_V_p105_1.jpg)
 
 > [!example] 前递时空图（消除数据冒险，无需停顿）
 > `sub x2,x1,x3` 算出的 x2 被后续指令立即需要：
@@ -261,5 +264,3 @@ date: 2026-06-16
 
 > [!info] 关联章节
 > 性能公式见 [[Chapter_01_计算机抽象及相关技术_笔记|第1章]]；指令格式（R/I/S/B）见 [[Chapter_02_指令_计算机的语言_笔记|第2章]]；存储层次见 [[Chapter_05_层次化存储_笔记|第5章]]。
-
-
